@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+Modelo Predictivo de Violencia Intrafamiliar
+
+</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+
+
+<!--================================-->
+
+<!-- ENCABEZADO -->
+
+<!--================================-->
+
+<header class="hero">
+
+<div class="hero-contenedor">
+
+<div class="hero-izquierda">
+
+<img
+
+src="{{ url_for('static',filename='img/familia.jpg') }}"
+
+class="familia"
+
+alt="Familia">
+
+</div>
+
+
+
+<div class="hero-centro">
+
+<h2>
+
+Modelo Predictivo de
+
+</h2>
+
+<h1>
+
+Violencia Intrafamiliar
+
+</h1>
+
+<p>
+
+Sistema basado en Machine Learning para estimar el nivel
+de violencia dentro del hogar.
+
+</p>
+
+</div>
+
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<!--================================-->
+
+<!-- MENÚ -->
+
+<!--================================-->
+
+<nav>
+
+<ul>
+
+<li>
+
+<a href="#inicio">
+
+🏠 Inicio
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#encuesta">
+
+📋 Modelo Predictivo
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#graficas">
+
+📊 Análisis
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#proyecto">
+    ℹ Proyecto
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#ayuda">
+
+❤ Recursos
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+<!--================================-->
+
+<!-- CONTENEDOR PRINCIPAL -->
+
+<!--================================-->
+
+<main id="inicio" class="contenedor-principal">
+
+
+
+<!--================================-->
+
+<!-- ENCUESTA -->
+
+<!--================================-->
+
+<section
+id="encuesta"
+class="panel encuesta">
+
+<div class="titulo-seccion">
+
+<h2>
+
+📋 Encuesta
+
+</h2>
+
+</div>
+
+<p class="descripcion">
+
+Responde las siguientes preguntas con base en tu
+experiencia dentro del hogar durante las últimas semanas.
+
+</p>
+
+
+
+<form
+id="formulario">
+
+
+
+
+<!-- Pregunta 1 -->
+
+<div class="grupo">
+
+<label>
+
+¿Te sientes tranquilo/a cuando estas en casa?
+
+</label>
+
+<select
+name="¿Te sientes tranquilo/a cuando estas en casa?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+
+
+
+
+<!-- Pregunta 2 -->
+
+<div class="grupo">
+
+<label>
+
+¿Consideras tu hogar un lugar seguro?
+
+</label>
+
+<select
+name="¿Consideras tu hogar un lugar seguro?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+
+
+
+
+<!-- Pregunta 3 -->
+
+<div class="grupo">
+
+<label>
+
+¿El ambiente en casa se vuelve tenso?
+
+</label>
+
+<select
+name="¿El ambiente en casa se vuelve tenso?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+
+
+
+
+<!-- Pregunta 4 -->
+
+<div class="grupo">
+
+<label>
+
+¿Te han hecho sentir menos?
+
+</label>
+
+<select
+name="¿Te han hecho sentir menos?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+
+
+
+
+<!-- Pregunta 5 -->
+
+<div class="grupo">
+
+<label>
+
+¿Has presenciado conflictos fuertes?
+
+</label>
+
+<select
+name="¿Has presenciado conflictos fuertes?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+
+
+
+
+<!-- Pregunta 6 -->
+
+<div class="grupo">
+
+<label>
+
+¿Alguien levanta la voz de forma agresiva?
+
+</label>
+
+<select
+name="¿Alguien levanta la voz de forma agresiva?"
+required>
+
+<option value="">Selecciona una opción</option>
+
+<option value="0">Nunca</option>
+
+<option value="1">Casi nunca</option>
+
+<option value="2">A veces</option>
+
+<option value="3">Casi siempre</option>
+
+<option value="4">Siempre</option>
+
+</select>
+
+</div>
+<!--================================-->
+
+<!-- Pregunta 7 -->
+
+<div class="grupo">
+
+    <label>
+
+        ¿Prefieres no hablar para evitar conflictos?
+
+    </label>
+
+    <select
+        name="Prefieres no hablar para evitar conflictos?"
+        required>
+
+        <option value="">Selecciona una opción</option>
+
+        <option value="0">Nunca</option>
+
+        <option value="1">Casi nunca</option>
+
+        <option value="2">A veces</option>
+
+        <option value="3">Casi siempre</option>
+
+        <option value="4">Siempre</option>
+
+    </select>
+
+</div>
+
+
+
+<!--================================-->
+
+<!-- Pregunta 8 -->
+
+<div class="grupo">
+
+    <label>
+
+        ¿Has sentido miedo dentro de tu hogar?
+
+    </label>
+
+    <select
+        name="¿Has sentido miedo dentro de tu hogar?"
+        required>
+
+        <option value="">Selecciona una opción</option>
+
+        <option value="0">Nunca</option>
+
+        <option value="1">Casi nunca</option>
+
+        <option value="2">A veces</option>
+
+        <option value="3">Casi siempre</option>
+
+        <option value="4">Siempre</option>
+
+    </select>
+
+</div>
+
+
+
+<!--================================-->
+
+<!-- BOTÓN -->
+
+<!--================================-->
+
+<div class="contenedor-boton">
+
+    <button
+        type="submit"
+        class="btn-analizar">
+
+        🔎 Analizar Riesgo
+
+    </button>
+
+</div>
+
+</form>
+
+</section>
+
+
+
+
+
+<!--================================-->
+
+<!-- RESULTADO -->
+
+<!--================================-->
+
+<section
+id="resultado"
+class="panel resultado">
+
+<div class="titulo-seccion">
+
+<h2>
+
+Resultado
+
+</h2>
+
+</div>
+
+
+
+<div class="resultado-contenido">
+
+<div class="escudo">
+
+<img
+
+src="{{ url_for('static', filename='img/escudo.jpg') }}"
+
+alt="Escudo">
+
+</div>
+
+
+
+<div class="resultado-texto">
+
+<h3>
+
+Nivel de violencia intrafamiliar
+
+</h3>
+
+
+
+<h1
+id="nivel">
+
+Esperando respuestas...
+
+</h1>
+
+
+
+<div
+class="descripcion-riesgo"
+id="descripcion">
+
+Completa la encuesta y presiona el botón
+<b>Analizar Riesgo</b> para obtener una predicción
+realizada por el modelo de Machine Learning.
+
+</div>
+
+
+
+<div
+class="recomendacion">
+
+<strong>
+
+Recomendación:
+
+</strong>
+
+<p
+id="recomendacion">
+
+Una vez realizada la predicción se mostrará una
+recomendación personalizada.
+
+</p>
+
+</div>
+
+</div>
+<!--================================-->
+
+<!-- INDICADOR CIRCULAR -->
+
+<!--================================-->
+
+<div class="indicador">
+
+<svg
+class="progreso"
+width="220"
+height="220">
+
+<circle
+
+class="circulo-fondo"
+
+cx="110"
+
+cy="110"
+
+r="85">
+
+</circle>
+
+<circle
+
+id="circulo"
+
+class="circulo-progreso"
+
+cx="110"
+
+cy="110"
+
+r="85">
+
+</circle>
+
+</svg>
+
+<div class="porcentaje">
+
+<span
+id="porcentaje">
+
+0%
+
+</span>
+
+<p>
+
+Nivel de riesgo
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+<!--================================-->
+
+<!-- ANÁLISIS -->
+
+<!--================================-->
+
+<section
+id="graficas"
+class="analisis">
+
+<div class="titulo-centro">
+
+<h2>
+
+Análisis Exploratorio
+
+</h2>
+
+</div>
+
+<div class="contenedor-graficas">
+
+
+
+
+<!--=========================-->
+
+<!-- GRAFICA 1 -->
+
+<!--=========================-->
+
+<div class="grafica-card">
+
+<h3>
+
+¿Cuál es el nivel de violencia
+en el hogar?
+
+</h3>
+
+<canvas
+id="grafica1">
+
+</canvas>
+
+</div>
+
+
+
+
+
+<!--=========================-->
+
+<!-- GRAFICA 2 -->
+
+<!--=========================-->
+
+<div class="grafica-card">
+
+<h3>
+
+Nivel de violencia
+por género
+
+</h3>
+
+<canvas
+id="grafica2">
+
+</canvas>
+
+</div>
+
+
+
+
+
+<!--=========================-->
+
+<!-- GRAFICA 3 -->
+
+<!--=========================-->
+
+<div class="grafica-card">
+
+<h3>
+
+¿Te sientes seguro/a
+en casa?
+
+</h3>
+
+<canvas
+id="grafica3">
+
+</canvas>
+
+</div>
+
+</div>
+
+<p class="texto-centro">
+
+Análisis basado en
+
+<strong>
+
+152
+
+</strong>
+
+encuestas aplicadas.
+
+</p>
+
+</section>
+<!--================================-->
+
+<!-- ACERCA DEL PROYECTO -->
+
+<!--================================-->
+
+<section
+id="proyecto"
+class="proyecto">
+
+<div class="titulo-centro">
+
+<h2>
+
+Acerca del Proyecto
+
+</h2>
+
+</div>
+
+<div class="proyecto-grid">
+
+<div class="info-card">
+
+<div class="icono">
+
+📚
+
+</div>
+
+<h3>
+
+Proyecto Académico
+
+</h3>
+
+<p>
+
+Este sistema fue desarrollado como un proyecto académico
+para aplicar técnicas de Machine Learning en la detección
+del nivel de violencia intrafamiliar utilizando un modelo
+predictivo basado en Random Forest.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+<div class="icono">
+
+🧠
+
+</div>
+
+<h3>
+
+Modelo Predictivo
+
+</h3>
+
+<p>
+
+El modelo analiza ocho preguntas relacionadas con el
+ambiente familiar y genera una predicción del nivel
+de violencia detectado.
+
+La clasificación puede ser:
+
+</p>
+
+<ul>
+
+<li>Ninguna</li>
+
+<li>Leve</li>
+
+<li>Moderada</li>
+
+<li>Alta</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<div class="info-card">
+
+<div class="icono">
+
+📊
+
+</div>
+
+<h3>
+
+Tecnologías utilizadas
+
+</h3>
+
+<p>
+
+• Python
+
+</p>
+
+<p>
+
+• Flask
+
+</p>
+
+<p>
+
+• Pandas
+
+</p>
+
+<p>
+
+• Scikit-Learn
+
+</p>
+
+<p>
+
+• HTML5
+
+</p>
+
+<p>
+
+• CSS3
+
+</p>
+
+<p>
+
+• JavaScript
+
+</p>
+
+<p>
+
+• Chart.js
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+<!--================================-->
+
+<!-- RECURSOS DE APOYO -->
+
+<!--================================-->
+
+<section
+id="ayuda"
+class="ayuda">
+
+<div class="titulo-centro">
+
+<h2>
+
+Recursos de Apoyo
+
+</h2>
+
+</div>
+
+<div class="ayuda-grid">
+
+<div class="ayuda-card">
+
+<h3>
+
+📞 Línea de Emergencia
+
+</h3>
+
+<p>
+
+911
+
+</p>
+
+<p>
+
+En caso de emergencia comunícate inmediatamente con
+los servicios de emergencia.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="ayuda-card">
+
+<h3>
+
+☎ Atención a víctimas
+
+</h3>
+
+<p>
+
+800 108 4053
+
+</p>
+
+<p>
+
+Línea nacional de orientación y apoyo para personas
+que viven situaciones de violencia.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="ayuda-card">
+
+<h3>
+
+💜 Recuerda
+
+</h3>
+
+<p>
+
+Pedir ayuda nunca es motivo de vergüenza.
+
+</p>
+
+<p>
+
+Hablar con alguien de confianza puede ser el primer
+paso para cambiar una situación difícil.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!--================================-->
+
+<!-- PIE DE PÁGINA -->
+
+<!--================================-->
+
+<footer class="footer">
+
+<div class="footer-contenedor">
+
+<div class="footer-info">
+
+<h2>
+
+Modelo Predictivo de
+Violencia Intrafamiliar
+
+</h2>
+
+<p>
+
+Sistema desarrollado para apoyar el análisis del
+riesgo de violencia intrafamiliar mediante técnicas
+de Machine Learning.
+
+</p>
+
+</div>
+
+
+
+
+
+<div class="footer-menu">
+
+<h3>
+
+Navegación
+
+</h3>
+
+<ul>
+
+<li>
+
+<a href="#inicio">
+
+Inicio
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#encuesta">
+
+Encuesta
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#resultado">
+
+Resultado
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#graficas">
+
+Gráficas
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#proyecto">
+
+Proyecto
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#ayuda">
+
+Ayuda
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+
+
+
+
+<div class="footer-contacto">
+
+<h3>
+
+Tecnologías
+
+</h3>
+
+<div class="tecnologias">
+
+<span>
+
+🐍 Python
+
+</span>
+
+<span>
+
+🌐 Flask
+
+</span>
+
+<span>
+
+📊 Pandas
+
+</span>
+
+<span>
+
+🤖 Scikit-Learn
+
+</span>
+
+<span>
+
+📈 Chart.js
+
+</span>
+
+<span>
+
+💻 HTML • CSS • JS
+
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="copyright">
+
+<p>
+
+© 2026 Modelo Predictivo de Violencia Intrafamiliar.
+
+Todos los derechos reservados.
+
+</p>
+
+</div>
+
+</footer>
+
+
+
+
+<!--================================-->
+
+<!-- MODAL DE CARGA -->
+
+<!--================================-->
+
+<div
+id="modalCarga"
+class="modal-carga">
+
+<div class="modal-contenido">
+
+<div class="loader"></div>
+
+<h2>
+
+Analizando respuestas...
+
+</h2>
+
+<p>
+
+Nuestro modelo de Machine Learning está evaluando
+la información proporcionada.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<!--================================-->
+
+<!-- MENSAJE FLOTANTE -->
+
+<!--================================-->
+
+<div
+id="toast"
+class="toast">
+
+Predicción realizada correctamente.
+
+</div>
+
+
+
+
+
+<!--================================-->
+
+<!-- BOTÓN SUBIR -->
+
+<!--================================-->
+
+<button
+
+id="btnTop"
+
+class="btn-top"
+
+title="Volver arriba">
+
+↑
+
+</button>
+
+
+
+
+
+<!--================================-->
+
+<!-- SCRIPTS -->
+
+<!--================================-->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script
+
+src="{{ url_for('static',
+filename='js/script.js') }}">
+
+</script>
+
+</body>
+
+</html>
